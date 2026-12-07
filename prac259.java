@@ -1,0 +1,51 @@
+public class prac259 {
+
+    public class Main {
+
+        public static int minimumBuckets(String hamsters) {
+
+            int n = hamsters.length();
+            char[] arr = hamsters.toCharArray();
+            int count = 0;
+
+            for (int i = 0; i < n; i++) {
+
+                if (arr[i] != 'H') {
+                    continue;
+                }
+
+                // Already fed by left bucket
+                if (i > 0 && arr[i - 1] == 'B') {
+                    continue;
+                }
+
+                // Place bucket on right
+                if (i + 1 < n && arr[i + 1] == '.') {
+                    arr[i + 1] = 'B';
+                    count++;
+                }
+
+                // Otherwise place bucket on left
+                else if (i > 0 && arr[i - 1] == '.') {
+                    arr[i - 1] = 'B';
+                    count++;
+                }
+
+                // Impossible to feed
+                else {
+                    return -1;
+                }
+            }
+
+            return count;
+        }
+
+        public static void main(String[] args) {
+
+            System.out.println(minimumBuckets("H..H"));
+            System.out.println(minimumBuckets(".H.H."));
+            System.out.println(minimumBuckets(".HHH."));
+        }
+    }
+
+}
